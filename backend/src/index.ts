@@ -46,6 +46,10 @@ app.use('/api/projects', require('./routes/projects').default);
 app.use('/api/quizzes', require('./routes/quizzes').default);
 app.use('/api/users', require('./routes/users').default);
 app.use('/api/progress', require('./routes/progress').default);
+app.use('/api/classes', require('./routes/classes').default);
+app.use('/api/gamification', require('./routes/gamification').default);
+app.use('/api/parents', require('./routes/parents').default);
+app.use('/api/admin', require('./routes/admin').default);
 
 // Socket.IO events
 io.on('connection', (socket) => {
