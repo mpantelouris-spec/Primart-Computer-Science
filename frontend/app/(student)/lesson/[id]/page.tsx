@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
+import { QuizComponent } from '@/components/lesson/QuizComponent';
 import { lessonsAPI } from '@/lib/api';
 import { Lesson, Quiz } from '@/types';
 import ReactMarkdown from 'react-markdown';
@@ -165,22 +166,29 @@ export default function LessonPage() {
             <section className="mb-8">
               <h2 className="text-2xl font-bold mb-4">❓ Quick Quiz</h2>
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
-                <p className="text-gray-700 mb-4">
-                  Test your knowledge with this quick quiz! You need to answer all questions to complete the lesson.
-                </p>
                 {!showQuiz ? (
-                  <button
-                    onClick={() => setShowQuiz(true)}
-                    className="bg-primary-500 text-white px-6 py-2 rounded-lg hover:bg-primary-600"
-                  >
-                    Start Quiz
-                  </button>
-                ) : (
-                  <div className="bg-white rounded-lg p-4">
-                    <p className="text-center text-gray-600">
-                      Quiz interface coming soon!
+                  <>
+                    <p className="text-gray-700 mb-4">
+                      Test your knowledge with this quick quiz! You need to answer all questions to complete the lesson.
                     </p>
-                  </div>
+                    <button
+                      onClick={() => setShowQuiz(true)}
+                      className="bg-primary-500 text-white px-6 py-2 rounded-lg hover:bg-primary-600"
+                    >
+                      Start Quiz ({quiz.questions.length} questions)
+                    </button>
+                  </>
+                ) : (
+                  <QuizComponent
+                    quiz={quiz}
+                    lessonId={lessonId}
+                    onComplete={(percentage, xpEarned) => {
+                      // Quiz will be marked complete via the service
+                      if (percentage >= 70) {
+                        setCompletedLesson(true);
+                      }
+                    }}
+                  />
                 )}
               </div>
             </section>
