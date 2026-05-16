@@ -12,7 +12,7 @@ interface TokenPayload {
   role: UserRole;
 }
 
-interface GeneratedTokens {
+export interface GeneratedTokens {
   token: string;
   refreshToken: string;
 }
@@ -42,9 +42,9 @@ export class AuthService {
       throw new Error('JWT_SECRET is not defined');
     }
 
-    return jwt.sign(payload, secret, {
+    return jwt.sign(payload, secret as string, {
       expiresIn: process.env.JWT_EXPIRATION || '7d',
-    });
+    } as any);
   }
 
   /**
@@ -56,9 +56,9 @@ export class AuthService {
       throw new Error('JWT_REFRESH_SECRET is not defined');
     }
 
-    return jwt.sign(payload, secret, {
+    return jwt.sign(payload, secret as string, {
       expiresIn: process.env.JWT_REFRESH_EXPIRATION || '30d',
-    });
+    } as any);
   }
 
   /**

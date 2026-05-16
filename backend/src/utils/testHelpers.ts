@@ -4,6 +4,7 @@
 
 import { AuthService } from '../services/authService';
 import { UserRole } from '../types/index';
+import type { GeneratedTokens } from '../services/authService';
 
 /**
  * Create a test JWT token
@@ -27,7 +28,7 @@ export const createTestTokens = (
   userId: string = 'test-user-id',
   email: string = 'test@example.com',
   role: UserRole = 'student'
-) => {
+): GeneratedTokens => {
   return AuthService.generateTokens({
     userId,
     email,
